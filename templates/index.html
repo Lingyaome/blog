@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glow" style="position:fixed;pointer-events:none;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(124,106,247,0.04),transparent 70%);top:-200px;right:-200px;transition:left .3s,top .3s;"></div>
+
+<div class="hero">
+  <div class="hero-eyebrow">个人博客</div>
+  <h1>记录<em>思考</em>，<br>分享认知边界</h1>
+  <p>关于技术、设计与人文的碎片思考。不追热点，只写真正值得写下来的东西。</p>
+</div>
+
+<div class="section">
+  {% if tags %}
+  <div class="tags">
+    <a href="{{ url_for('index') }}" class="tag {% if not active_tag %}active{% endif %}">全部</a>
+    {% for t in tags %}
+    <a href="{{ url_for('index', tag=t) }}" class="tag {% if active_tag == t %}active{% endif %}">{{ t }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="section-header">
+    <span class="section-title">
+      {% if query %}搜索：{{ query }}
+      {% elif active_tag %}{{ active_tag }}
+      {% else %}最新文章{% endif %}
+    </span>
+    <div class="section-line"></div>
+  </div>
+
+  {% if posts %}
+  <div class="posts-grid">
+    {% for post in posts %}
+    <a href="{{ url_for('post', slug=post.slug) }}" class="post-card">
+      <div class="post-tag">{{ post.tag }}</div>
+      <h2>{{ post.title }}</h2>
+      {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+      <div class="post-footer">
+        <div class="post-meta">
+          <span>{{ post.created_at.strftime('%Y年%m月%d日') }}</span>
+          <span>◷ {{ post.read_time }} 分钟</span>
+        </div>
+        <span class="post-arrow">→</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <p>暂无文章</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

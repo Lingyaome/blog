@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="admin-wrap">
+  <div class="admin-header">
+    <h1>{{ '编辑文章' if post else '新建文章' }}</h1>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost">← 返回</a>
+  </div>
+
+  <div class="form-card">
+    <form method="post">
+      <div class="form-group">
+        <label>标题</label>
+        <input type="text" name="title" value="{{ post.title if post else '' }}" required placeholder="文章标题">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>话题 / 分类</label>
+          <input type="text" name="tag" value="{{ post.tag if post else '随笔' }}" placeholder="技术、设计、随笔…">
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end;padding-bottom:2px;">
+          <div class="form-check">
+            <input type="checkbox" name="published" id="published" {{ 'checked' if (not post or post.published) }}>
+            <label for="published">立即发布</label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>摘要（可选）</label>
+        <input type="text" name="summary" value="{{ post.summary if post else '' }}" placeholder="一句话描述，显示在列表页">
+      </div>
+      <div class="form-group">
+        <label>正文（支持 Markdown）</label>
+        <textarea name="body" required placeholder="# 标题&#10;&#10;正文内容，支持 **加粗**、`代码`、列表等 Markdown 语法…">{{ post.body if post else '' }}</textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ '保存修改' if post else '发布文章' }}</button>
+        {% if post %}
+        <a href="{{ url_for('post', slug=post.slug) }}" class="btn btn-ghost" target="_blank">预览</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
